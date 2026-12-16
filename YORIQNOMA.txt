@@ -6,7 +6,7 @@ Natija:  https://xarid-test.vercel.app   (o'quvchilar uchun)
 Asosiy sayt (yuristkadr.uz) ga tegilmaydi.
 
 Papka ichida:
-  index.html           — test sahifasi (30 savol, har biriga 20 soniya)
+  index.html           — test sahifasi (30 savol, har biriga 35 soniya)
   api/test.js          — server qismi (to'g'ri javoblar faqat shu yerda)
   manifest, icon, sw   — telefonga ilova qilib o'rnatish uchun
   vercel.json, package.json — Vercel sozlamasi (tegmang)
@@ -52,8 +52,8 @@ O'YIN QANDAY O'TADI
 • O'qituvchi o'yin yaratadi → ekranda kod, havola va QR-kod chiqadi.
 • O'quvchilar telefonda ochib, kod, ism va familiyani yozadi.
 • "Ўйинни бошлаш" bosilgach, har kim o'z telefonida ishlaydi: javob bersa
-  keyingi savolga darrov o'tadi, 20 soniyada javob bermasa ham o'zi o'tadi.
+  keyingi savolga darrov o'tadi, 35 soniyada javob bermasa ham o'zi o'tadi.
 • O'qituvchi ekranida jonli tablo: o'rinlar o'zi almashadi.
-• Hamma tugatsa yoki 10 daqiqa o'tsa, o'yin o'zi yakunlanadi.
+• Hamma tugatsa yoki 17,5 daqiqa o'tsa, o'yin o'zi yakunlanadi.
 • Ball tengligida tezroq javob bergan yuqorida turadi.
 • "Натижаларни нусхалаш" — jadvalni Excel'ga qo'yish uchun.
