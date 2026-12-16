@@ -1,0 +1,59 @@
+«YURIST VA KADR» NTM — JONLI TEST OʻYINI (alohida sayt)
+=======================================================
+
+Natija:  https://yuristkadr-test.vercel.app   (o'quvchilar uchun)
+         https://yuristkadr-test.vercel.app/?teacher   (o'qituvchi uchun)
+Asosiy sayt (yuristkadr.uz) ga tegilmaydi.
+
+Papka ichida:
+  index.html           — test sahifasi (30 savol, har biriga 20 soniya)
+  api/test.js          — server qismi (to'g'ri javoblar faqat shu yerda)
+  manifest, icon, sw   — telefonga ilova qilib o'rnatish uchun
+  vercel.json, package.json — Vercel sozlamasi (tegmang)
+
+
+1-QADAM. GITHUB'DA YANGI REPO
+-----------------------------
+1. github.com → yuqori o'ngdagi "+" → "New repository".
+2. Nomi: yuristkadr-test  ·  "Private" ni tanlang  ·  "Create repository".
+3. "uploading an existing file" havolasini bosing.
+4. ZIP'ni oching va ICHIDAGI barcha fayl va papkalarni (api papkasi bilan
+   birga) oynaga sudrab tashlang. index.html eng yuqori darajada tursin.
+5. "Commit changes" ni bosing.
+
+
+2-QADAM. VERCEL'DA YANGI LOYIHA
+-------------------------------
+1. vercel.com → "Create New" → "Project".
+2. Ro'yxatdan yuristkadr-test ni tanlab "Import" ni bosing.
+   (Ko'rinmasa: "Adjust GitHub App Permissions" orqali shu repoga ruxsat bering.)
+3. Project Name: yuristkadr-test · Framework Preset: "Other".
+4. "Deploy" ni bosing.
+
+
+3-QADAM. BAZANI ULASH (majburiy)
+--------------------------------
+1. Yangi loyiha sahifasida chap menyudan "Storage" ni bosing.
+2. "Create Database" → "Upstash for Redis" → "Free" tarif → "Create".
+3. "Connect Project" oynasida yuristkadr-test ni tanlang → "Connect".
+4. "Deployments" → eng yuqoridagi qator → "…" → "Redeploy".
+
+
+TEKSHIRISH
+----------
+1. https://yuristkadr-test.vercel.app/?teacher ni oching → "Ўйин яратиш".
+2. Kod va QR-kod chiqsa, hammasi ishlayapti.
+3. Telefonda QR-kodni ochib, o'zingiz o'quvchi sifatida qo'shilib ko'ring.
+"Baza ulanmagan" yozuvi chiqsa — 3-qadamdagi "Redeploy" qilinmagan.
+
+
+O'YIN QANDAY O'TADI
+-------------------
+• O'qituvchi o'yin yaratadi → ekranda kod, havola va QR-kod chiqadi.
+• O'quvchilar telefonda ochib, kod, ism va familiyani yozadi.
+• "Ўйинни бошлаш" bosilgach, har kim o'z telefonida ishlaydi: javob bersa
+  keyingi savolga darrov o'tadi, 20 soniyada javob bermasa ham o'zi o'tadi.
+• O'qituvchi ekranida jonli tablo: o'rinlar o'zi almashadi.
+• Hamma tugatsa yoki 10 daqiqa o'tsa, o'yin o'zi yakunlanadi.
+• Ball tengligida tezroq javob bergan yuqorida turadi.
+• "Натижаларни нусхалаш" — jadvalni Excel'ga qo'yish uchun.
