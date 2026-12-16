@@ -7,7 +7,7 @@
 const KEY = [1, 2, 0, 1, 3, 2, 1, 2, 1, 0, 2, 0, 1, 2, 0, 1, 0, 1, 2, 1, 3, 2, 3, 2, 0, 3, 1, 2, 3, 1];
 const N = KEY.length;
 const DUR = 35000;               // har bir savolga 35 soniya
-const TOTAL = N * DUR;           // eng koʻpi bilan 17,5 daqiqa
+const TOTAL = 60 * 60 * 1000;   // umumiy oʻyin vaqti: 1 soat
 const TTL = 3 * 24 * 3600;       // oʻyin maʼlumotlari 3 kun saqlanadi
 
 const RURL = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';

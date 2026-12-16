@@ -54,6 +54,6 @@ O'YIN QANDAY O'TADI
 • "Ўйинни бошлаш" bosilgach, har kim o'z telefonida ishlaydi: javob bersa
   keyingi savolga darrov o'tadi, 35 soniyada javob bermasa ham o'zi o'tadi.
 • O'qituvchi ekranida jonli tablo: o'rinlar o'zi almashadi.
-• Hamma tugatsa yoki 17,5 daqiqa o'tsa, o'yin o'zi yakunlanadi.
+• Hamma tugatsa yoki 1 soat o'tsa, o'yin o'zi yakunlanadi.
 • Ball tengligida tezroq javob bergan yuqorida turadi.
 • "Натижаларни нусхалаш" — jadvalni Excel'ga qo'yish uchun.
