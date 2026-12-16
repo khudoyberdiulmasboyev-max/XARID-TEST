@@ -187,9 +187,9 @@ function hHome(){
   const last = store.get('test-host');
   app.innerHTML = brand() + `<div class="top"><div><h1>Харид тести: жонли ўйин</h1><div class="tag">${N} та савол · ҳар бирига 20 сония · ўқитувчи саҳифаси</div></div>${statusHTML()}</div>
   <div class="card" style="max-width:760px"><h2>Янги ўйин</h2>
-  <p>Ўйин яратилгач, ўқувчилар учун код, ҳавола ва QR-код чиқади. Улар телефонда очиб, исм ва фамилиясини ёзиб қўшилади.</p>
+  <p>Ўйин яратилгач, ўқувчилар учун ҳавола ва QR-код чиқади. Улар сайтни очиб, фақат исм ва фамилиясини ёзиб қўшилади — код керак эмас. Янги ўйин яратилса, ўқувчилар ўша янги ўйинга киради.</p>
   <p>Бошлангандан кейин ҳар ким ўз телефонида ишлайди: жавоб берса кейинги саволга дарров ўтади, 20 сония ичида жавоб бермаса ҳам ўзи ўтади. Табло шу экранда жонли янгиланади.</p>
-  <div class="row"><button class="btn pri" id="new">Ўйин яратиш</button>${last && last.code ? `<button class="btn" id="res">${esc(last.code)} ўйинига қайтиш</button>` : ''}</div>
+  <div class="row"><button class="btn pri" id="new">Ўйин яратиш</button>${last && last.code ? `<button class="btn" id="res">Олдинги ўйинга қайтиш</button>` : ''}</div>
   <div class="err" id="err"></div></div>`;
   document.getElementById('new').onclick = async e => {
     e.target.disabled = true;
@@ -238,11 +238,11 @@ function hLive(){
 }
 function hRender(){
   const st = H.st; if(!st) return;
-  const link = location.origin + location.pathname + '?g=' + H.code;
+  const link = location.origin + '/';
   if(st.ph === 'lobby'){
-    app.innerHTML = brand() + `<div class="top"><div><div class="tag">Ўйин коди</div><div class="code">${esc(H.code)}</div></div>${statusHTML()}</div>
+    app.innerHTML = brand() + `<div class="top"><div><div class="tag">Ўйин тайёр</div><h1>Ўқувчиларни кутяпмиз</h1></div>${statusHTML()}</div>
     <div class="grid"><div class="card"><h2>Ўқувчилар қандай қўшилади</h2>
-      <div class="join" style="margin-top:16px"><div id="qr"></div><div><p>Телефон камерасини QR-кодга тутинг ёки ҳаволани юборинг. Ҳар бир ўқувчи исм ва фамилиясини ёзади.</p><p class="link" id="lnk"></p><div class="row"><button class="btn" id="cp">Ҳаволани нусхалаш</button></div></div></div>
+      <div class="join" style="margin-top:16px"><div id="qr"></div><div><p>Телефон камерасини QR-кодга тутинг ёки ҳаволани юборинг. Ўқувчи код ёзмайди: фақат исм ва фамилиясини ёзиб, шу ўйинга киради.</p><p class="link" id="lnk"></p><div class="row"><button class="btn" id="cp">Ҳаволани нусхалаш</button></div></div></div>
       <p class="note">${N} та савол, ҳар бирига 20 сония: энг кўпи билан ${Math.round(TOTAL/60000)} дақиқа.</p>
       <div class="row" style="margin-top:14px"><button class="btn pri" id="go">Ўйинни бошлаш</button><button class="btn" id="home">Бош саҳифа</button></div></div>
     <div class="card"><h2>Қўшилганлар: <span id="pcount">0</span></h2><div class="chips" id="chips"></div><p class="note">Ортиқча ёки нотўғри исмни босиб олиб ташлаш мумкин.</p></div></div>`;
@@ -256,7 +256,7 @@ function hRender(){
   }
   if(st.ph === 'final'){
     const rs = H.board;
-    app.innerHTML = brand() + `<div class="top"><div><h1>Ўйин якунланди</h1><div class="tag">${N} та савол · ${rs.length} иштирокчи · код ${esc(H.code)}</div></div><div class="row"><button class="btn" id="copy">Натижаларни нусхалаш</button><button class="btn pri" id="again">Янги ўйин</button></div></div>
+    app.innerHTML = brand() + `<div class="top"><div><h1>Ўйин якунланди</h1><div class="tag">${N} та савол · ${rs.length} иштирокчи</div></div><div class="row"><button class="btn" id="copy">Натижаларни нусхалаш</button><button class="btn pri" id="again">Янги ўйин</button></div></div>
     <div class="card">${podium(rs)}
     <table class="stack"><thead><tr><th>Ўрин</th><th>Исм фамилия</th><th class="r">Тўғри</th><th class="r">Фоиз</th><th class="r">Вақт</th></tr></thead><tbody>
     ${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td class="r">${r.s} / ${N}</td><td class="r">${Math.round(r.s/N*100)}%</td><td class="r">${sec(r.t)} с</td></tr>`).join('')}
@@ -268,7 +268,7 @@ function hRender(){
     };
     return;
   }
-  app.innerHTML = brand() + `<div class="top"><div><div class="tag">Код ${esc(H.code)}</div><h1>Жонли табло</h1></div>
+  app.innerHTML = brand() + `<div class="top"><div><div class="tag">${N} та савол · ҳар бирига 20 сония</div><h1>Жонли табло</h1></div>
     <div class="row">${statusHTML()}<button class="btn" id="end">Ўйинни якунлаш</button></div></div>
   <div class="card"><div class="timer" style="margin-top:0"><div class="bar"><i id="tbar"></i></div><span class="num" id="tnum"></span></div>
     <div class="qmeta"><span id="cnt"></span><span>Ўрин: тўғри жавоблар сони, тенг бўлса — тезлик</span></div>
@@ -291,26 +291,22 @@ function qStart(i){ let t = store.get(qKey(i)); if(!t){ t = now(); store.set(qKe
 
 function pJoinForm(msg){
   S.joined = false; S.view = ''; clearInterval(S.poll);
-  const code = params.get('g') || P.code || '';
   app.innerHTML = brand() + `<div class="top"><div><h1>Харид тести</h1><div class="tag">Жонли ўйинга қўшилиш</div></div>${statusHTML()}</div>
   <form class="card" id="jf" style="max-width:560px" novalidate>
-    <label class="f">Ўйин коди<input type="text" id="cd" inputmode="numeric" maxlength="4" value="${esc(code)}" required></label>
-    <div class="two" style="margin-top:12px"><label class="f">Исм<input type="text" id="fn" maxlength="24" autocomplete="given-name" value="${esc(P.fn)}" required></label>
+    <div class="two"><label class="f">Исм<input type="text" id="fn" maxlength="24" autocomplete="given-name" value="${esc(P.fn)}" required></label>
     <label class="f">Фамилия<input type="text" id="ln" maxlength="24" autocomplete="family-name" value="${esc(P.ln)}" required></label></div>
     <div class="err" id="err">${esc(msg||'')}</div>
     <button class="btn pri" style="width:100%;margin-top:8px">Қўшилиш</button>
     <p class="note">Исм ва фамилиянгиз табло ҳамда якуний натижаларда кўринади.</p></form>`;
   document.getElementById('jf').onsubmit = async e => {
     e.preventDefault();
-    const cd = document.getElementById('cd').value.trim(), fn = document.getElementById('fn').value.trim(), ln = document.getElementById('ln').value.trim();
+    const fn = document.getElementById('fn').value.trim(), ln = document.getElementById('ln').value.trim();
     const er = document.getElementById('err'), btn = e.target.querySelector('button');
-    if(!/^\d{4}$/.test(cd)){ er.textContent = 'Код 4 та рақамдан иборат.'; return; }
     if(fn.length < 2 || ln.length < 2){ er.textContent = 'Исм ва фамилияни тўлиқ ёзинг.'; return; }
     btn.disabled = true; er.textContent = '';
     try{
-      if(P.code !== cd) P.k = rid();
-      const j = await api('join', {code:cd, k:P.k, n:fn+' '+ln});
-      P.fn = fn; P.ln = ln; P.code = cd; pSave();
+      const j = await api('join', {code:params.get('g') || undefined, k:P.k, n:fn+' '+ln});
+      P.fn = fn; P.ln = ln; P.code = j.code; pSave();
       pStart(j.state);
     }catch(err){ er.textContent = err.message; btn.disabled = false; }
   };
@@ -353,7 +349,7 @@ async function answer(i, c){
 function pRender(){
   if(!S.joined) return;
   const st = S.st, t = now();
-  const head = `<div class="top"><div><div class="tag">${esc(P.fn+' '+P.ln)} · код ${esc(P.code)}</div><h2 id="ttl">Харид тести</h2></div>${statusHTML()}</div>`;
+  const head = `<div class="top"><div><div class="tag">${esc(P.fn+' '+P.ln)}</div><h2 id="ttl">Харид тести</h2></div>${statusHTML()}</div>`;
   let view;
   if(!st || st.ph === 'lobby') view = 'lobby';
   else if(st.ph === 'final') view = 'final';
@@ -411,8 +407,9 @@ setInterval(pTick, 200);
 
 /* =================== ishga tushirish =================== */
 if(params.has('teacher') || params.has('oqituvchi')) hHome();
-else if(P.code && P.fn && P.ln && (!params.get('g') || params.get('g') === P.code)){
-  api('state', null, {code:P.code}).then(j => j.state.ph === 'final' && !params.get('g') ? pJoinForm() : pStart(j.state)).catch(() => pJoinForm());
+else if(P.code && P.fn && P.ln){
+  // joriy o'yin o'sha bo'lsa — davom etamiz, aks holda ism-familiya oynasi (oldingi ism to'ldirilgan holda)
+  api('state', null, params.get('g') ? {code:params.get('g')} : {}).then(j => j.code === P.code && j.state.ph !== 'final' ? pStart(j.state) : pJoinForm()).catch(() => pJoinForm());
 } else pJoinForm();
 }
 </script>

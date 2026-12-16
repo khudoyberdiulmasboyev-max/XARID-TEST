@@ -59,11 +59,18 @@ export default async function handler(req, res) {
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
   const op = String(q.op || '');
-  const code = String(b.code ?? q.code ?? '');
-  if (op !== 'create' && op !== 'ping' && !/^\d{4}$/.test(code)) return fail(400, 'Kod notoʻgʻri');
-  const k = K(code);
+  let code = String(b.code ?? q.code ?? '');
 
   try {
+    // Kod berilmasa — o'qituvchi oxirgi yaratgan (joriy) o'yin olinadi
+    if (!code && (op === 'join' || op === 'state' || op === 'board')) {
+      const [cur] = await redis([['GET', 't:current']]);
+      if (!cur) return fail(404, 'Hozircha oʻyin yoʻq. Oʻqituvchi oʻyin yaratishini kuting.');
+      code = String(cur);
+    }
+    if (op !== 'create' && op !== 'ping' && !/^\d{4}$/.test(code)) return fail(400, 'Oʻyin topilmadi');
+    const k = K(code);
+
     if (op === 'ping') return send(200, { ok: true });
 
     if (op === 'create') {
@@ -73,7 +80,7 @@ export default async function handler(req, res) {
         const token = rand(24);
         const st = { ph: 'lobby', s: 0, h: token, at: Date.now() };
         const [ok] = await redis([['SET', `t:${c}:s`, JSON.stringify(st), 'NX', 'EX', TTL]]);
-        if (ok) return send(200, { ok: true, code: c, token });
+        if (ok) { await redis([['SET', 't:current', c, 'EX', TTL]]); return send(200, { ok: true, code: c, token }); }
       }
       return fail(503, 'Kod topilmadi, qayta urinib koʻring');
     }
@@ -81,7 +88,7 @@ export default async function handler(req, res) {
     if (op === 'state') {
       const [s] = await redis([['GET', k.s]]);
       if (!s) return fail(404, 'Bunday kodli oʻyin topilmadi');
-      return send(200, { ok: true, state: pub(JSON.parse(s)) });
+      return send(200, { ok: true, code, state: pub(JSON.parse(s)) });
     }
 
     if (op === 'board') {
@@ -100,9 +107,9 @@ export default async function handler(req, res) {
       const [s] = await redis([['GET', k.s]]);
       if (!s) return fail(404, 'Bunday kodli oʻyin topilmadi');
       const st = JSON.parse(s);
-      if (st.ph === 'final') return fail(409, 'Bu oʻyin yakunlangan');
+      if (st.ph === 'final') return fail(409, 'Oʻyin yakunlangan. Oʻqituvchi yangi oʻyin yaratishini kuting.');
       await redis([['HSET', k.p, pk, name], ['EXPIRE', k.p, TTL]]);
-      return send(200, { ok: true, state: pub(st) });
+      return send(200, { ok: true, code, state: pub(st) });
     }
 
     if (op === 'answer') {
