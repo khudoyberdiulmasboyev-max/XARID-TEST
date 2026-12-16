@@ -1,8 +1,8 @@
 «YURIST VA KADR» NTM — JONLI TEST OʻYINI (alohida sayt)
 =======================================================
 
-Natija:  https://yuristkadr-test.vercel.app   (o'quvchilar uchun)
-         https://yuristkadr-test.vercel.app/?teacher   (o'qituvchi uchun)
+Natija:  https://xarid-test.vercel.app   (o'quvchilar uchun)
+         https://xarid-test.vercel.app/?teacher   (o'qituvchi uchun)
 Asosiy sayt (yuristkadr.uz) ga tegilmaydi.
 
 Papka ichida:
@@ -15,7 +15,7 @@ Papka ichida:
 1-QADAM. GITHUB'DA YANGI REPO
 -----------------------------
 1. github.com → yuqori o'ngdagi "+" → "New repository".
-2. Nomi: yuristkadr-test  ·  "Private" ni tanlang  ·  "Create repository".
+2. Nomi: XARID-TEST  ·  "Private" ni tanlang  ·  "Create repository".
 3. "uploading an existing file" havolasini bosing.
 4. ZIP'ni oching va ICHIDAGI barcha fayl va papkalarni (api papkasi bilan
    birga) oynaga sudrab tashlang. index.html eng yuqori darajada tursin.
@@ -25,9 +25,9 @@ Papka ichida:
 2-QADAM. VERCEL'DA YANGI LOYIHA
 -------------------------------
 1. vercel.com → "Create New" → "Project".
-2. Ro'yxatdan yuristkadr-test ni tanlab "Import" ni bosing.
+2. Ro'yxatdan xarid-test ni tanlab "Import" ni bosing.
    (Ko'rinmasa: "Adjust GitHub App Permissions" orqali shu repoga ruxsat bering.)
-3. Project Name: yuristkadr-test · Framework Preset: "Other".
+3. Project Name: xarid-test · Framework Preset: "Other".
 4. "Deploy" ni bosing.
 
 
@@ -35,13 +35,13 @@ Papka ichida:
 --------------------------------
 1. Yangi loyiha sahifasida chap menyudan "Storage" ni bosing.
 2. "Create Database" → "Upstash for Redis" → "Free" tarif → "Create".
-3. "Connect Project" oynasida yuristkadr-test ni tanlang → "Connect".
+3. "Connect Project" oynasida xarid-test ni tanlang → "Connect".
 4. "Deployments" → eng yuqoridagi qator → "…" → "Redeploy".
 
 
 TEKSHIRISH
 ----------
-1. https://yuristkadr-test.vercel.app/?teacher ni oching → "Ўйин яратиш".
+1. https://xarid-test.vercel.app/?teacher ni oching → "Ўйин яратиш".
 2. Kod va QR-kod chiqsa, hammasi ishlayapti.
 3. Telefonda QR-kodni ochib, o'zingiz o'quvchi sifatida qo'shilib ko'ring.
 "Baza ulanmagan" yozuvi chiqsa — 3-qadamdagi "Redeploy" qilinmagan.
